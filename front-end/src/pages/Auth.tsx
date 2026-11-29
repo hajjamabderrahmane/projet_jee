@@ -8,6 +8,7 @@ export default function Auth({ mode }: { mode: 'login' | 'register' }) {
   const { user, login, register: signUp } = useAuth()
   const [form, setForm] = useState({ prenom: '', nom: '', email: '', password: '' })
   const [remember, setRemember] = useState(true)
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const set = (k: keyof typeof form) => (e: ChangeEvent<HTMLInputElement>) => setForm({ ...form, [k]: e.target.value })
@@ -36,8 +37,28 @@ export default function Auth({ mode }: { mode: 'login' | 'register' }) {
       <form onSubmit={submit}>
         {register && <div className="form-row"><label>Prénom<input required value={form.prenom} onChange={set('prenom')} placeholder="Camille" /></label><label>Nom<input required value={form.nom} onChange={set('nom')} placeholder="Martin" /></label></div>}
         <label>Adresse e-mail<input required type="email" autoComplete="email" value={form.email} onChange={set('email')} placeholder="vous@universite.fr" /></label>
-        <label>Mot de passe<input required type="password" autoComplete={register ? 'new-password' : 'current-password'} minLength={register ? 8 : undefined} value={form.password} onChange={set('password')} placeholder="8 caractères minimum" /></label>
-        {!register && <div className="form-options"><label><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Se souvenir de moi</label></div>}
+<label>
+  Mot de passe
+  <div className="password-field">
+    <input
+      required
+      type={showPassword ? 'text' : 'password'}
+      autoComplete={register ? 'new-password' : 'current-password'}
+      minLength={register ? 8 : undefined}
+      value={form.password}
+      onChange={set('password')}
+      placeholder="8 caractères minimum"
+    />
+    <button
+      type="button"
+      className="password-toggle"
+      onClick={() => setShowPassword(!showPassword)}
+      aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+    >
+      <Icon name={showPassword ? 'eye-off' : 'eye'} />
+    </button>
+  </div>
+</label>        {!register && <div className="form-options"><label><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Se souvenir de moi</label></div>}
         {error && <div className="form-error">{error}</div>}
         <button className="button primary wide" disabled={busy}>{busy ? 'Veuillez patienter…' : register ? 'Créer mon compte participant' : 'Se connecter'}</button>
       </form>

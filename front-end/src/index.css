@@ -455,3 +455,29 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 
 .date-filter { display: flex; align-items: center; gap: 8px; }
 .date-filter input { width: auto; min-height: 38px; font-size: 11px; padding: 0 10px; }
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  padding-right: 45px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  color: #667085;
+  background: transparent;
+  width: 25px;
+  height: 25px;
+}
+
+.password-toggle:hover {
+  color: var(--navy);
+}
